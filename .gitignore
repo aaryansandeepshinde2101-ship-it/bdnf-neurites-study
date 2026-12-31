@@ -6,3 +6,9 @@ __pycache__/
 .DS_Store
 *.xlsx
 *.zip
+[Bb][Dd][Nn][Ff]-private*
+[Mm][Yy]_[Cc][Hh][Ee][Cc][Kk][Ss].[Mm][Dd]
+[Bb][Dd][Nn][Ff]-Windows-*
+Thumbs.db
+[Mm][Yy]_[Cc][Hh][Ee][Cc][Kk]*.py
+*.ipynb

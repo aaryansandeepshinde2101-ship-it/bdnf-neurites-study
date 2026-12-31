@@ -1,4 +1,4 @@
-// Optional: run with Node. Test calculation and control logic without downloading a browser.
+// Offline checks for contrasts and controls.
 const fs = require('node:fs'),vm=require('node:vm'), assert=require('node:assert/strict');
 const html=fs.readFileSync('explore.html','utf8');
 const controls={}, Option=class{constructor(label,value){this.value=String(value)}};

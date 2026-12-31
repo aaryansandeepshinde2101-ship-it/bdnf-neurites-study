@@ -1,4 +1,4 @@
-"""Run from the repository root with Python 3.11+."""
+"""Analysis and figure generation for the published BDNF measurements."""
 from src.study import ROOT,run,load
 from src.explorer import build
 import sys
@@ -15,5 +15,5 @@ def main():
         from src.report import report
         plots(ROOT/'results',ROOT/'figures')
         report(ROOT/'results', ROOT/'BDNF-study.pdf')
-        print('Rebuilt chart and report.')
+        print('Rebuilt figures and report.')
 if __name__=='__main__': main()

@@ -1,4 +1,4 @@
-"""Check the distribution as downloaded, before editing or rebuilding."""
+"""Release file integrity against recorded checksums."""
 from pathlib import Path
 import hashlib
 root = Path(__file__).resolve().parents[1]

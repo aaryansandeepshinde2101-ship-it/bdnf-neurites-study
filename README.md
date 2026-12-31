@@ -1,60 +1,37 @@
-# BDNF particle density in human cortical neurons
+# BDNF particle density after psilocin exposure
 
-**Does the 24-hour difference after psilocin exposure hold across donor lines? What can the same batches tell us at 48 hours?**
+**How consistent was the 24-hour difference, and which batches also had 48-hour data?**
 
-In these cultures, BDNF-positive particle density was higher on average in all four lines at 24 h. **The apparent change over time depends strongly on which batches are compared.** The later dataset covers four of the eleven batches with matched conditions. Those four already had smaller differences at 24 h.
+In human cortical neuron cultures, **all four donor lines** showed higher average density at 24 hours. The difference was **+0.964 BDNF-positive particles per µm** versus control, with each line weighted equally. Only four of the 11 matched batches were also measured at 48 hours. Those four already showed a smaller difference at 24 hours.
 
-[Read the four-page report](BDNF-study.pdf) · [Work through six calculations](Start.ipynb) · [Inspect the batch table](results/batches.csv) · [Methods and limitations](docs/Methods.md)
+[Research brief](BDNF-study.pdf) · [Methods](docs/Methods.md) · [Batch measurements](results/batches.csv) · [Analysis code](src/study.py)
 
-![Each circle represents a difference between batch means. Diamonds are donor averages. The right panel compares the full and restricted groups before changing the time point.](figures/contrasts.png)
+<p align="center">
+  <img src="figures/microscopy.png" alt="Published microscopy of control and psilocin-exposed cortical neuron cultures. Tau in grey, BDNF in green and merged channels." width="546">
+</p>
 
-## What the numbers mean
+*Schmidt et al., [eLife, Figure 2A](https://doi.org/10.7554/eLife.104006), [CC BY](https://creativecommons.org/licenses/by/4.0/). Cropped to panel A. Ctrl: control. Psi: 24 hours after psilocin exposure. Scale bar: 50 µm. The image illustrates the assay; this analysis uses the authors’ numerical measurements.*
 
-The original researchers counted fluorescent particles positive for brain-derived neurotrophic factor (BDNF) along neurites, the projections from neurons. They divided each particle count by the segment length in micrometres. These are published measurements from human iPSC-derived cortical neurons **in culture**. They do not measure a clinical response or the amount of BDNF secreted.
+## Differences across donor lines
 
-| Which data are compared? | Donor lines | Batches with all required conditions | Difference vs control, particles/µm |
-|:--|--:|--:|--:|
-| 24 h, Figure 2C | 4 | 11 | +0.964 |
-| 24 h, donors represented at 48 h | 3 | 10 | +0.950 |
-| 24 h, batches also available at 48 h | 3 | 4 | +0.377 |
-| 48 h, those same batches | 3 | 4 | +0.276 |
+The researchers measured brain-derived neurotrophic factor (BDNF) along neurites, the projections of a neuron. Each circle compares exposed and control samples from the same culture batch. Each diamond shows the average for one donor line.
 
-For each batch, subtract the control mean from the exposed mean. Average these differences within each donor, then average the donor values. The last two rows differ by **−0.101 particles/µm**. This is a comparison of groups, not a record of individual neurons over time. Only one control category is supplied for the time analysis.
+![Differences at 24 hours in all four donor lines. Circles show batches and diamonds show line means.](figures/donor-lines.png)
 
-## Three checks that matter
+**10 of 11 batches** had higher mean density after exposure. The exception was line 11, batch 5 (-0.007 particles/µm). Line 14 contributed only one matched batch, so its two symbols coincide. [Donor estimates](results/donors.csv) · [Weighting comparison](results/weights.csv)
 
-- **Reproduction.** The pooled means, sample SDs and row counts agree with the rounded Figure 2C summaries. Six additional summaries agree at two branching radii. [Check all eight](results/published_check.csv).
-- **What counts as a replicate?** There are 1,142 Figure 2C rows, but only four lines. The 11 matched batches include one slightly negative difference. Two batches have controls only. Leaving out any one line gives +0.829 to +1.039. [Change the weights](results/weights.csv) or [inspect the omissions](results/influence.csv).
-- **Possible reuse.** All 998 control and 24 h entries in the time supplement have exact numerical matches in Figure 2C after accounting for multiplicity. They cannot be treated as independent confirmation. [Audit the overlap](results/overlap.csv).
+## What changed between 24 and 48 hours?
 
-## Start with one observation
+![The 24-hour difference is smaller when restricted to the four batches also measured at 48 hours.](figures/batch-coverage.png)
 
-In [source row 2](results/roi_walkthrough.csv) of the compartment table, nine particles along 8.114 µm give **1.109 particles/µm**. The source supplies 360 such densities. All 360 can be rebuilt from counts and lengths. [See every check](results/recalculated.csv) or try the [Fiji calibration exercise](fiji/README.md).
+Restricting the 24-hour analysis to the four batches measured at both times changed the estimate from **+0.964 to +0.377 particles/µm**. Within those same batches, the 48-hour estimate was **+0.276**. The estimate changed more when the sample was restricted (-0.587) than when the time point changed (-0.101 particles/µm).
 
-**No software installation:** download [explore.html](explore.html) and open it locally in a browser. It works offline. Switch from *24 h vs control · all available* to *24 h vs control · common groups*. Then switch to *48 h vs control · common groups*. Which switch changes the estimate most? A GitHub file preview will not run JavaScript.
+These are group averages, not repeated observations of the same neurites. Four donor lines cannot establish a general effect in people. Particle density does not measure BDNF secretion or clinical benefit.
 
-## Rebuild the study
+[Batch coverage](results/time_coverage.csv) · [Time comparisons](results/time.csv) · [Offline explorer](explore.html) · [Data sources](data/README.md) · [Analysis tests](tests/test_study.py)
 
-Unzip the project. In a terminal in the folder containing this README, use Python 3.11 or newer. On Windows you may use `py` instead of `python`.
+## Sources and contributions
 
-```bash
-python run.py
-python -m unittest discover -s tests -v
-```
+Schmidt et al. collected the measurements and acquired the [microscopy](figures/README.md). [Original study](https://doi.org/10.7554/eLife.104006) · [Dryad data](https://doi.org/10.5061/dryad.xsj3tx9w3).
 
-This rebuilds the numerical results and offline explorer from the included measurement tables. No internet, Excel, Python packages or original spreadsheets are required for these two commands. To also regenerate the figure and PDF, use a virtual environment and install the two direct plotting dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-python run.py --publish
-```
-
-- [Inputs and provenance](data/README.md) · [Optional workbook verification](tools/extract.py) · [Test details](docs/Verification.md)
-- [Numerical analysis](src/study.py) · [Figure](src/charts.py) · [Report generator](src/report.py) · [Explorer logic](src/template.html)
-- [Guided exercises](Start.ipynb) · [Review checklist](docs/Next.md) · [Change log](CHANGELOG.md)
-
-## Credit and scope
-
-Schmidt et al. (2026), [*Psilocin fosters neuroplasticity in iPSC-derived human cortical neurons*](https://doi.org/10.7554/eLife.104006), eLife. [Numerical source data, Dryad](https://doi.org/10.5061/dryad.xsj3tx9w3). See [the original microscopy methods](https://pmc.ncbi.nlm.nih.gov/articles/PMC13030890/) and [Lazic et al. on experimental units](https://doi.org/10.1371/journal.pbio.2005282).
-
-This is an exploratory, AI-assisted reanalysis of the authors’ data. It uses no artificial observations in the biological estimates. The Fiji teaching control is separate. No new specimens, raw-image segmentation, independent experimental replication, or peer review of this analysis are claimed.
+This secondary analysis used AI assistance for code, figures and writing. It reanalyzes published tables and does not include new experiments or raw-image segmentation.

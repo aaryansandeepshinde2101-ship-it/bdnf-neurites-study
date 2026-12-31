@@ -240,7 +240,7 @@ def morphology(D,out,checks):
             ok=len(v)==n and round(mean(v),1)==m and round(stdev(v),1)==sd
             checks.append(['4B_'+str((j-5)*25)+'um',arm,n,len(v),m,mean(v),sd,stdev(v),'yes' if ok else 'review'])
     exported=[[j,int(r[2]),int(r[3]),int(r[4]),r[5],r[6],r[7],r[8],r[9],r[10]] for j,r in enumerate(s,2)]
-    save(out,'roi_walkthrough','source_row line batch code length_MAP2 length_Tau n_MAP2 n_Tau density_MAP2 density_Tau',exported)
+    save(out,'segment_density','source_row line batch code length_MAP2 length_Tau n_MAP2 n_Tau density_MAP2 density_Tau',exported)
     return {'s2f':norm,'compartment_ratios':len(spot),'max_error_S2F':max(i[-1] for i in spot),
             'sholl':structural,'radii_counts':miss,'marker_ratios':len(syn)*len(ratios),
             'other_summary':[[panel,endpoint,a,len(v),sum(t>0 for t in v),mean(v)] for (panel,endpoint,a),v in group_extra(secondary).items()]}

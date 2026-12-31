@@ -1,6 +1,4 @@
-"""Optional round trip from unzipped public workbooks. Read-only, no Excel required.
-Only for the single-sheet, A1-origin source tables identified in the manifest.
-"""
+"""Read-only verification of the archived measurements against worksheet values."""
 import sys, hashlib, json, re, zipfile
 import xml.etree.ElementTree as ET
 from pathlib import Path
