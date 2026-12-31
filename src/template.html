@@ -1,0 +1,77 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>BDNF density | Donor and batch explorer</title>
+<style>
+:root{--ink:#152c3c;--quiet:#486171;--line:#cfdbdb;--green:#006c64;--orange:#a63c18;--bg:#f5f7f5;--navy:#112e41}
+*{box-sizing:border-box}body{font:16px/1.53 system-ui,sans-serif;background:var(--bg);color:var(--ink);margin:0}main,header>div{width:min(1080px,92%);margin:auto}header{background:var(--navy);color:white;padding:26px 0 34px}header p{color:#ceeaeb;max-width:785px;margin:12px 0 0}h1,h2,h3,p{margin:0}h1{font-size:clamp(29px,4vw,42px);letter-spacing:-1.35px;font-weight:650;line-height:1.15}h2{font-size:23px;line-height:1.3;letter-spacing:-.6px}h3{font-size:16px}.type{display:block;font-size:11px;letter-spacing:1.8px;font-weight:720;color:#8fd8cd;margin-bottom:13px;text-transform:uppercase}.top{display:flex;align-items:end;gap:14px;flex-wrap:wrap;margin:22px 0}label{display:block;flex:1 0 180px;font-size:13px;font-weight:650;color:var(--quiet)}label:first-child{flex-basis:255px}select,button{margin-top:6px;font:inherit;font-size:15px;color:var(--ink);background:white;border:1px solid #c1cece;border-radius:6px;padding:10px;height:44px;cursor:pointer}select{display:block;width:100%;font-weight:460}button{font-weight:600;padding:0 17px}button:hover,select:focus{border-color:var(--green)}.main{display:grid;grid-template-columns:minmax(0,1.8fr) minmax(260px,1fr);gap:18px}.panel{padding:23px 25px;background:white;border:1px solid var(--line);border-radius:10px;min-width:0}.kicker{font-weight:720;letter-spacing:1.15px;text-transform:uppercase;font-size:11px;color:var(--green)}.big{font-size:clamp(38px,5vw,54px);letter-spacing:-2px;line-height:1.24;font-weight:650;color:var(--green);font-variant-numeric:tabular-nums}
+.note,footer,.sub{font-size:14px;color:var(--quiet)}.sub{margin-top:5px} .note{padding-top:8px}.sub b{color:var(--ink)}.divider{border-top:1px solid var(--line);margin:17px 0}.chart{margin-top:24px}.entry,.axis{display:grid;grid-template-columns:55px 1fr 67px;gap:10px;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}.entry{min-height:29px}.entry strong{text-align:right}.track{height:16px;position:relative;background:#f2f5f5;border-radius:2px}.track i{position:absolute;height:10px;top:3px;border-radius:1px}.track::after{content:"";height:18px;position:absolute;top:-1px;border-left:1px solid #476577;left:20%}.axis{color:var(--quiet);font-size:12px;border-top:1px solid var(--line);padding-top:5px;margin-top:6px}.axis div{height:18px;position:relative}.axis span{position:absolute;transform:translateX(-50%)}.line{font-weight:660;margin-bottom:6px;font-size:13px;color:var(--quiet)}.line:not(:first-child){margin-top:14px}#lout{margin:14px 0 0}.donor{display:flex;justify-content:space-between;border-top:1px solid #e3ebeb;font-size:14px;padding:8px 0}.donor b{font-variant-numeric:tabular-nums}.prompt{background:#e2f2ef;border-left:4px solid #00766c;padding:16px 20px;margin:18px 0;font-size:15px}.prompt b{display:block;margin-bottom:4px;color:#005950}
+.scroll{overflow:auto}table{border-collapse:collapse;width:100%;font-size:14px;margin:14px 0;font-variant-numeric:tabular-nums;white-space:nowrap}th,td{text-align:right;padding:8px 11px;border-bottom:1px solid #dce5e4}th{font-size:12px;color:#3b5e71;background:#f1f5f5}th:first-child,td:first-child{text-align:left}.warn{color:var(--orange)}.skip{background:#faf7ee;color:#735831}a{color:var(--green)}footer{margin:24px 0 38px}footer p{margin:9px 0}details{margin-top:16px}summary{font-size:15px;font-weight:650;cursor:pointer}button:focus-visible,select:focus-visible{outline:3px solid #13877f}#how{font-size:14px;margin-top:6px} .stat{color:#234658;font-size:15px;margin-top:13px;font-weight:600}
+@media(max-width:735px){.main{grid-template-columns:1fr}header{padding:22px 0}.panel{padding:17px}.entry,.axis{grid-template-columns:46px 1fr 56px;gap:5px}.top{gap:9px}.top button{width:100%}label{flex-basis:145px}label:first-child{flex-basis:100%}.top select{font-size:14px}}
+</style></head>
+<body><header><div><span class="type">Human cortical neurons &nbsp; / &nbsp; Public data reanalysis</span>
+<h1>Does the BDNF difference hold up?</h1>
+<p>Change which donors and batches contribute to the comparison. Each bar shows a difference in the density of BDNF-positive particles along neurites.</p></div></header>
+<main><noscript>Enable JavaScript to recalculate contrasts, or open the report in the study folder.</noscript>
+<section class="top" aria-label="Analysis settings">
+<label>Comparison<select id="scope"><option value="all">24 h vs control · all available</option><option value="early">24 h vs control · common groups</option><option value="late">48 h vs control · common groups</option><option value="shift">48 h vs 24 h · common groups</option></select></label>
+<label>Weighting<select id="rule"><option value="donor">Equal donors</option><option value="batch">Equal batches</option><option value="pooled">All rows pooled</option></select></label>
+<label>Omit one donor<select id="omit"><option value="">Keep all</option></select></label>
+<label>Within each arm<select id="center"><option value="1">Mean</option><option value="2">Median</option></select></label>
+<button id="reset">Reset</button></section>
+<div class="main">
+<section class="panel"><h2 id="headline">Differences within batches</h2><p id="legend" class="sub"></p>
+<div id="chart" class="chart"></div>
+<p class="note">Each batch is a separate comparison. The vertical line is zero. Negative values mean the first condition in the comparison had a lower density.</p></section>
+<aside class="panel" aria-live="polite"><div class="kicker" id="weight"></div><div class="big" id="estimate"></div>
+<p class="sub" id="unit"></p><div class="stat" id="n"></div><p class="sub" id="counts"></p><div class="divider"></div>
+<h3>Donor differences</h3><p class="sub">Each donor’s matched batches count equally here, regardless of the weighting above.</p>
+<div id="lout"></div><div class="divider"></div>
+<h3>What counts as a replicate?</h3><p class="sub">Many neurite segments can come from the same culture. The number of segments is not the number of independent donors.</p>
+</aside></div>
+<section class="prompt"><b>Try this comparison</b><p id="prompt"></p></section>
+<section class="panel"><h2>Check the numbers</h2><p id="how"></p><div class="scroll"><table><thead id="head"></thead><tbody id="body"></tbody></table></div>
+<p id="excluded" class="note"></p><details><summary>Where did these values come from?</summary>
+<p class="note">Figure 2C provides the full 24 h comparison. Figure 2, supplement 1G provides the time comparison. Every supplied control and 24 h row in that supplement has a numerical match in 2C, so the two panels are never added together. This file contains the group counts, means and medians computed locally by the project. There are no random draws or internet requests.</p>
+<p class="note">Common groups have control, 24 h and 48 h observations under the same line and batch labels. The file supplies one control code, not distinct control times. These are group comparisons, not repeated measurements of individual neurites. The study used human cells in culture, not patients.</p></details></section>
+<footer><p>Reanalysis of Schmidt et al. · <a href="https://doi.org/10.7554/eLife.104006">Article</a> · <a href="https://doi.org/10.5061/dryad.xsj3tx9w3">Dryad measurements</a></p>
+<p>Results describe the supplied lines. Differences do not establish effects in people, BDNF secretion or clinical benefit. The authors collected the original data. This teaching analysis used AI assistance.</p></footer></main>
+<script>
+const data=@@DATA@@, $=x=>document.getElementById(x), avg=a=>a.reduce((t,v)=>t+v,0)/a.length;
+const fmt=x=>Number(x).toFixed(3), signed=x=>(x>0?'+':'')+fmt(x).replace('-','−');
+const arms={all:[1,3],early:[1,3],late:[1,4],shift:[3,4]}, labels={1:'Control',3:'24 h',4:'48 h'};
+const name={donor:'Equal donors',batch:'Equal batches',pooled:'All rows pooled'};
+function refresh(){
+ const mode=$('scope').value, rule=$('rule').value, sel=$('omit'), m=$('center'), common=mode!=='all';
+ const current=sel.value, raw=data[common?'S2G':'2C'], [l,r]=arms[mode], valid=b=>(common?[1,3,4]:[1,3]).every(x=>b.groups[x]);
+ const choice=[...new Set(raw.filter(valid).map(b=>b.line))].sort();
+ sel.replaceChildren(new Option('Keep all',''),...choice.map(i=>new Option('Line '+i,i)));
+ if(choice.includes(Number(current)))sel.value=current;
+ if(rule==='pooled')m.value='1';
+ m.disabled=rule==='pooled';
+ const j=Number(m.value), keep=raw.filter(b=>b.line!==Number(sel.value)), rows=keep.filter(valid), picked=choice.filter(i=>i!==Number(sel.value));
+ const difference=b=>b.groups[r][j]-b.groups[l][j];
+ const effects=picked.map(id=>avg(rows.filter(v=>v.line===id).map(difference)));
+ const n=a=>keep.reduce((v,b)=>v+(b.groups[a]?.[0]||0),0);
+ const pool=a=>keep.reduce((v,b)=>v+(b.groups[a]?.[0]||0)*(b.groups[a]?.[1]||0),0)/n(a);
+ const estimate=rule==='donor'?avg(effects):rule==='batch'?avg(rows.map(difference)):pool(r)-pool(l);
+ const w=rule==='pooled';
+ $('weight').textContent=name[rule];
+ $('estimate').textContent=signed(estimate);
+ $('unit').textContent='particles/µm  ·  '+labels[r]+' minus '+labels[l];
+ $('n').textContent=picked.length+' donor lines · '+rows.length+' matched batches';
+ $('counts').textContent=rows.filter(b=>difference(b)>0).length+' of '+rows.length+' matched differences are positive.';
+ $('legend').textContent=(j===1?'Mean':'Median')+' density at '+labels[r]+' minus '+labels[l]+' (particles/µm).';
+ $('chart').innerHTML=picked.map(i=>'<div class="line">Line '+i+'</div>'+rows.filter(b=>b.line===i).map(b=>{
+   let v=difference(b),neg=v<0, pos=20+Math.min(0,v)*32;
+   return '<div class="entry"><span>B'+b.batch+'</span><div class="track"><i style="left:'+pos+'%;width:'+Math.abs(v)*32+'%;background:'+(neg?'#b14925':'#08776e')+'"></i></div><strong class="'+(neg?'warn':'')+'">'+signed(v)+'</strong></div>';
+ }).join('')).join('')+'<div class="axis"><span></span><div>'+[0,1,2].map(x=>'<span style="left:'+(20+x*32)+'%">'+x+'</span>').join('')+'</div><span></span></div>';
+ $('lout').innerHTML=picked.map((i,k)=>'<div class="donor"><span>Line '+i+'</span><b>'+signed(effects[k])+'</b></div>').join('');
+ $('prompt').textContent=common?'Switch between the three common-group comparisons. Why is the early difference smaller here than in the full sample? The set of batches changed. No individual neurite was followed.':w?'Two batches have only controls. Their measurements enter this pooled estimate, but not the matched bars. Switch to equal donors to see what changes.':'Find line 11, batch 5. Switch from mean to median. The sign changes slightly. What does that tell you about using the sign of a tiny difference as a biological claim?';
+ $('how').textContent=w?'The top estimate pools all available rows in each condition, including unmatched groups. The bars still show only complete groups.':rule==='batch'?'Each complete batch gets one vote, regardless of how many batches a donor contributed.':'Average the differences within each line, then average those line summaries. No individual segments are paired.';
+ const tg=[l,r];
+ $('head').innerHTML='<tr><th>Line / batch</th>'+tg.map(a=>'<th>'+labels[a]+' n</th><th>'+labels[a]+' '+(j===1?'mean':'median')+'</th>').join('')+'<th>Difference</th></tr>';
+ $('body').innerHTML=keep.map(b=>'<tr class="'+(valid(b)?'':'skip')+'"><td>'+b.line+' / '+b.batch+'</td>'+tg.map(a=>'<td>'+(b.groups[a]?.[0]||0)+'</td><td>'+(b.groups[a]?fmt(b.groups[a][j]):'—')+'</td>').join('')+'<td>'+(valid(b)?signed(difference(b)):'Incomplete')+'</td></tr>').join('');
+ $('excluded').textContent='n = segment rows. Incomplete groups: '+(keep.length-rows.length)+'. '+(w?'A pooled mean includes their available rows.':'Excluded from the main difference.')+(common?' All three conditions must be present for a group to be complete.':'')+' Differences use unrounded values.';
+}
+for(const id of ['scope','rule','omit','center'])$(id).addEventListener('change',refresh);
+$('reset').onclick=()=>{for(const id of ['scope','rule','omit','center'])$(id).selectedIndex=0;refresh()};refresh()
+</script></body></html>
