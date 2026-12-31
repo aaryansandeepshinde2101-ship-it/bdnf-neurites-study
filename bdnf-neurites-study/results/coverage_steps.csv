@@ -1,0 +1,5 @@
+step,donors,matched_batches,delta,change_from_previous
+full_24h,4,11,0.963641729556,
+same_lines_24h,3,10,0.949691856747,-0.0139498728085
+same_batches_24h,3,4,0.376937631675,-0.572754225072
+same_batches_48h,3,4,0.276195101513,-0.100742530162
